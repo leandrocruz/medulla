@@ -4,6 +4,8 @@ ThisBuild / scalaVersion := "3.7.2"
 ThisBuild / organization := "leandrocruz"
 ThisBuild / version      := "v0.0.1-SNAPSHOT"
 
+val Neotype  = "0.3.36"
+
 val sharedSettings = Seq(
   libraryDependencies ++= Seq(
     "org.wvlet.airframe" %%% "airframe"             % "23.5.6",
@@ -19,12 +21,17 @@ lazy val root = (project in file("."))
     shared.js,
     shared.jvm,
     framework,
+    firebase,
     sample
   )
 
 lazy val shared = (crossProject(JSPlatform, JVMPlatform) in file("modules/shared"))
   .settings(
     name := "medulla-shared",
+    libraryDependencies := Seq(
+      "io.github.kitlangton" %%% "neotype" % Neotype,
+      //"io.github.kitlangton" %% "neotype-zio-json"  % Neotype,
+    )
   )
 
 lazy val framework = project.in(file("modules/framework"))
@@ -38,6 +45,14 @@ lazy val framework = project.in(file("modules/framework"))
         .withSourceMap(true)
     },
     sharedSettings
+  )
+  .dependsOn(shared.js)
+
+lazy val firebase = project.in(file("modules/firebase"))
+  .enablePlugins(ScalaJSPlugin)
+  .settings(
+    name := "medulla-firebase",
+    sharedSettings,
   )
   .dependsOn(shared.js)
 
