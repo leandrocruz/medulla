@@ -38,7 +38,7 @@ abstract class Grid[ID, STATE, ITEM <: GridItem[ID, STATE]](
     }
   }
 
-  def renderCard(item: ITEM): HtmlElement
+  def renderCard(item: ITEM, dragging: Signal[Boolean]): HtmlElement
 
   def ammendBody(lane: Lane[STATE], body: HtmlElement): HtmlElement = body
 
@@ -61,12 +61,13 @@ abstract class Grid[ID, STATE, ITEM <: GridItem[ID, STATE]](
         dragging.set(Some(item))
       }
 
+      val isDragging = dragging.signal.map(_.contains(item))
+
       div(
         draggable(true),
         onDragStart           --> whenDragStarted,
         onDragEnd.mapTo(None) --> dragging,
-        cls("opacity-30")     <-- dragging.signal.map(_.contains(item)),
-        child                 <-- itemSignal.map(renderCard)
+        child                 <-- itemSignal.map(renderCard(_, isDragging))
       )
     }
 
