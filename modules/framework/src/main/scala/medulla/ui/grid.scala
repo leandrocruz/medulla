@@ -28,6 +28,7 @@ abstract class Grid[ID, STATE, ITEM <: GridItem[ID, STATE]](
   private val triggers = new EventBus[ItemToLane[ID, STATE, ITEM]]()
   private val updates  = triggers.events.flatMapSwitch(handler.updateStatus)
   private val changes  = updates.filter(_.isSuccess).map(_.get).withCurrentValueOf(items).map(replaceItem)
+  private val dropped  = triggers.events.mapTo(Option.empty[ITEM])
 
   val draggingNow: Signal[Option[ITEM]] = dragging.signal
 
@@ -105,6 +106,7 @@ abstract class Grid[ID, STATE, ITEM <: GridItem[ID, STATE]](
       cls(s"grid grid-cols-${lanes.length} gap-5 min-h-full"),
       lanes.map(renderLane),
       changes --> items,
+      dropped --> dragging,
     )
   }
 }
