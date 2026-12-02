@@ -104,7 +104,7 @@ abstract class Grid[ID, STATE, ITEM <: GridItem[ID, STATE]](
 
   def render = {
     div(
-      cls(s"grid grid-cols-${lanes.length} gap-5 min-h-full"),
+      cls("grid gap-5 min-h-full"),
       lanes.map(renderLane),
       changes --> items,
       dropped --> dragging,
