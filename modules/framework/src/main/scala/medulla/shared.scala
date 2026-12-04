@@ -3,6 +3,7 @@ package medulla
 object login {
 
   import com.raquo.airstream.core.EventStream
+  import medulla.cookie.Cookie
   import medulla.shared.types.UserToken
   import org.scalajs.dom.{console, document}
 
@@ -18,19 +19,25 @@ object login {
 
   trait LoginHelper[UID] {
     def isLoggedIn: Boolean
+    def isCookieValid(cookies: Map[String, Cookie]): Boolean
     def test(in: Boolean, user: Option[UserToken[UID]]): EventStream[Option[UserToken[UID]]]
   }
 
   abstract class DefaultLoginHelper extends LoginHelper[Long] {
 
+    override def isCookieValid(cookies: Map[String, Cookie]): Boolean = {
+      cookies.exists { (_, cookie) =>
+        cookie.name == "medulla-auth-logged-in" && cookie.value == "true"
+      }
+    }
+
     override def isLoggedIn = {
-      medulla
-        .cookie
-        .Cookie
-        .parse(document.cookie)
-        .exists { (_, cookie) =>
-          cookie.name == "medulla-auth-logged-in" && cookie.value == "true"
-        }
+      isCookieValid {
+        medulla
+          .cookie
+          .Cookie
+          .parse(document.cookie)
+      }
     }
 
     override def test(in: Boolean, user: Option[UserToken[Long]]) = {
