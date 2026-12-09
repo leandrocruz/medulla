@@ -8,6 +8,7 @@ package object ui {
   val Overlay     = medulla.ui.overlay.Overlay
   val Login       = medulla.ui.login.Login
   val DragAndDrop = medulla.ui.dnd.DragAndDrop
+  val Icons       = medulla.ui.icons.Icons
   val Point       = medulla.ui.dnd.Point
 
   type SimpleGridLayout = medulla.ui.layout.SimpleGridLayout
