@@ -121,4 +121,24 @@ private[ui] trait LucideZ extends LucideBase { self: LucideAll =>
     s.line(s.x1 := "21", s.x2 := "16.65", s.y1 := "21", s.y2 := "16.65"),
     s.line(s.x1 := "8", s.x2 := "14", s.y1 := "11", s.y2 := "11"),
   )
+
+  private[icons] def namesZ: Map[String, Int => SvgElement] = Map(
+    "zap"                -> zap,
+    "zap-off"            -> zapOff,
+    "zodiac-aquarius"    -> zodiacAquarius,
+    "zodiac-aries"       -> zodiacAries,
+    "zodiac-cancer"      -> zodiacCancer,
+    "zodiac-capricorn"   -> zodiacCapricorn,
+    "zodiac-gemini"      -> zodiacGemini,
+    "zodiac-leo"         -> zodiacLeo,
+    "zodiac-libra"       -> zodiacLibra,
+    "zodiac-ophiuchus"   -> zodiacOphiuchus,
+    "zodiac-pisces"      -> zodiacPisces,
+    "zodiac-sagittarius" -> zodiacSagittarius,
+    "zodiac-scorpio"     -> zodiacScorpio,
+    "zodiac-taurus"      -> zodiacTaurus,
+    "zodiac-virgo"       -> zodiacVirgo,
+    "zoom-in"            -> zoomIn,
+    "zoom-out"           -> zoomOut,
+  )
 }

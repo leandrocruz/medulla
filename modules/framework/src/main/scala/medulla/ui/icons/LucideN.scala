@@ -182,4 +182,27 @@ private[ui] trait LucideN extends LucideBase { self: LucideAll =>
     s.path(s.d := "M20.707 20.707A1 1 0 0120 21h-1c-1.069 0-1.648.242-2.485.552A7.2 7.2 0 019.002 20l-3.155-3.153"),
     s.path(s.d := "M8.356 2.7a10 10 0 019.974 1.56c.43.35.4.97-.12 1.17a10 10 0 01-1.363.417"),
   )
+
+  private[icons] def namesN: Map[String, Int => SvgElement] = Map(
+    "navigation"          -> navigation,
+    "navigation-2"        -> navigation2,
+    "navigation-2-off"    -> navigation2Off,
+    "navigation-off"      -> navigationOff,
+    "nepali-rupee"        -> nepaliRupee,
+    "network"             -> network,
+    "newspaper"           -> newspaper,
+    "nfc"                 -> nfc,
+    "nigerian-naira"      -> nigerianNaira,
+    "non-binary"          -> nonBinary,
+    "notebook"            -> notebook,
+    "notebook-dot"        -> notebookDot,
+    "notebook-pen"        -> notebookPen,
+    "notebook-tabs"       -> notebookTabs,
+    "notebook-text"       -> notebookText,
+    "notepad-text"        -> notepadText,
+    "notepad-text-dashed" -> notepadTextDashed,
+    "numbers"             -> numbers,
+    "nut"                 -> nut,
+    "nut-off"             -> nutOff,
+  )
 }

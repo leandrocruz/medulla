@@ -126,11 +126,37 @@ for letter, names in groups.items():
             for tag, attrs in payload:
                 lines.append(f"    {element(tag, attrs)},\n")
             lines.append("  )\n")
+    # the letter's slice of the by-name registry; aliases point at their replacement so
+    # resolving an old lucide.dev name neither fails nor touches a deprecated symbol
+    lines.append(f"\n  private[icons] def names{letter}: Map[String, Int => SvgElement] = Map(\n")
+    width = max(len(icons[name][2]) for name in names) + 2  # the quotes
+    for name in names:
+        kind, payload, kebab = icons[name]
+        target = payload if kind == "alias" else name
+        lines.append(f'    {(chr(34) + kebab + chr(34)).ljust(width)} -> {ident(target)},\n')
+    lines.append("  )\n")
     lines.append("}\n")
     (out / f"Lucide{letter}.scala").write_text("".join(lines))
 
 traits = " with ".join(f"Lucide{l}" for l in sorted(groups))
-(out / "LucideAll.scala").write_text(header + f"package medulla.ui.icons\n\nprivate[ui] trait LucideAll extends {traits}\n")
+chunks = " ++ ".join(f"names{l}" for l in sorted(groups))
+(out / "LucideAll.scala").write_text(header + f'''package medulla.ui.icons
+
+import com.raquo.laminar.api.L.SvgElement
+
+private[ui] trait LucideAll extends {traits} {{
+
+  /** Resolves an icon by its lucide.dev name (kebab-case, e.g. "circle-question-mark"),
+   *  for names that are only known at runtime (configuration, descriptors, user data).
+   *  Deprecated lucide aliases resolve to their replacement. Beware: referencing the
+   *  whole catalog keeps every icon in the js bundle, so only call this when the name
+   *  really is dynamic - code that never calls it pays nothing (the linker drops the
+   *  registry together with the unused icons). */
+  def byName(name: String): Option[Int => SvgElement] = registry.get(name)
+
+  private lazy val registry: Map[String, Int => SvgElement] = {chunks}
+}}
+''')
 
 aliases = sum(1 for v in icons.values() if v[0] == "alias")
 print(f"lucide v{version}: {len(icons) - aliases} icons, {aliases} aliases, {len(groups)} files")

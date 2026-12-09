@@ -29,4 +29,12 @@ private[ui] trait LucideX extends LucideBase { self: LucideAll =>
   /** https://lucide.dev/icons/x-square */
   @deprecated("renamed to squareX", "lucide")
   def xSquare(size: Int = 16): SvgElement = squareX(size)
+
+  private[icons] def namesX: Map[String, Int => SvgElement] = Map(
+    "x"          -> x,
+    "x-circle"   -> circleX,
+    "x-line-top" -> xLineTop,
+    "x-octagon"  -> octagonX,
+    "x-square"   -> squareX,
+  )
 }

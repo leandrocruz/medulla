@@ -88,4 +88,19 @@ private[ui] trait LucideO extends LucideBase { self: LucideAll =>
   /** https://lucide.dev/icons/outdent */
   @deprecated("renamed to listIndentDecrease", "lucide")
   def outdent(size: Int = 16): SvgElement = listIndentDecrease(size)
+
+  private[icons] def namesO: Map[String, Int => SvgElement] = Map(
+    "octagon"                   -> octagon,
+    "octagon-alert"             -> octagonExclamationPoint,
+    "octagon-exclamation-point" -> octagonExclamationPoint,
+    "octagon-minus"             -> octagonMinus,
+    "octagon-pause"             -> octagonPause,
+    "octagon-x"                 -> octagonX,
+    "omega"                     -> omega,
+    "opacity"                   -> opacity,
+    "option"                    -> option,
+    "orbit"                     -> orbit,
+    "origami"                   -> origami,
+    "outdent"                   -> listIndentDecrease,
+  )
 }

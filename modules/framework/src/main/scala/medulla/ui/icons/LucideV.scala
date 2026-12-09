@@ -245,4 +245,33 @@ private[ui] trait LucideV extends LucideBase { self: LucideAll =>
     s.path(s.d := "M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"),
     s.path(s.d := "M22 19H2"),
   )
+
+  private[icons] def namesV: Map[String, Int => SvgElement] = Map(
+    "van"            -> van,
+    "variable"       -> variable,
+    "vault"          -> vault,
+    "vector-polygon" -> vectorPolygon,
+    "vector-square"  -> vectorSquare,
+    "vegan"          -> vegan,
+    "venetian-mask"  -> venetianMask,
+    "venus"          -> venus,
+    "venus-and-mars" -> venusAndMars,
+    "verified"       -> badgeCheck,
+    "vibrate"        -> vibrate,
+    "vibrate-off"    -> vibrateOff,
+    "video"          -> video,
+    "video-off"      -> videoOff,
+    "videotape"      -> videotape,
+    "view"           -> view,
+    "virus"          -> virus,
+    "virus-off"      -> virusOff,
+    "voicemail"      -> voicemail,
+    "volleyball"     -> volleyball,
+    "volume"         -> volume,
+    "volume-1"       -> volume1,
+    "volume-2"       -> volume2,
+    "volume-off"     -> volumeOff,
+    "volume-x"       -> volumeX,
+    "vote"           -> vote,
+  )
 }

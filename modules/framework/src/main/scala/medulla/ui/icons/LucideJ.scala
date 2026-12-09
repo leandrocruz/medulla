@@ -30,4 +30,10 @@ private[ui] trait LucideJ extends LucideBase { self: LucideAll =>
     s.path(s.d := "M12 15V9"),
     s.circle(s.cx := "12", s.cy := "6", s.r := "3"),
   )
+
+  private[icons] def namesJ: Map[String, Int => SvgElement] = Map(
+    "jacket"       -> jacket,
+    "japanese-yen" -> japaneseYen,
+    "joystick"     -> joystick,
+  )
 }

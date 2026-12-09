@@ -94,4 +94,18 @@ private[ui] trait LucideK extends LucideBase { self: LucideAll =>
     s.path(s.d := "M6 8h.01"),
     s.path(s.d := "M8 12h.01"),
   )
+
+  private[icons] def namesK: Map[String, Int => SvgElement] = Map(
+    "kanban"               -> kanban,
+    "kanban-square"        -> squareKanban,
+    "kanban-square-dashed" -> squareDashedKanban,
+    "kayak"                -> kayak,
+    "kazakh-tenge"         -> kazakhTenge,
+    "key"                  -> key,
+    "key-round"            -> keyRound,
+    "key-square"           -> keySquare,
+    "keyboard"             -> keyboard,
+    "keyboard-music"       -> keyboardMusic,
+    "keyboard-off"         -> keyboardOff,
+  )
 }
