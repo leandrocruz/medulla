@@ -1,3 +1,5 @@
 # Changes
 
+ - [Leandro] Added `Icons.byName(name): Option[Int => SvgElement]`, resolving an icon by its lucide.dev name (kebab-case, e.g. "circle-question-mark") for names only known at runtime (configuration, descriptors, user data). The registry is generated together with the icons (`scripts/generate-lucide-icons.py`); deprecated lucide aliases resolve to their replacement, so old names keep working without touching a deprecated symbol. Calling `byName` keeps the whole catalog in the js bundle — code that never calls it pays nothing, the linker still drops unused icons.
+
  - [Leandro] Added the Lucide icon library (moved from onedpo's `onedpo.console.Icons`) as `medulla.ui.icons.Icons`, also exported as `medulla.ui.Icons`. Every icon from https://lucide.dev/icons is available as an inline SVG `def <camelCaseName>(size: Int = 16): SvgElement` using `currentColor`; unused icons are dropped by the Scala.js linker. Regenerate for a new Lucide release with `scripts/generate-lucide-icons.py`.
