@@ -1,10 +1,10 @@
 import org.scalajs.linker.interface.{ESVersion, ModuleSplitStyle}
 
-ThisBuild / scalaVersion := "3.7.2"
+ThisBuild / scalaVersion := "3.9.0"
 ThisBuild / organization := "leandrocruz"
 ThisBuild / version      := "v0.0.1-SNAPSHOT"
 
-val Neotype  = "0.3.36"
+val Neotype  = "0.7.2"
 
 val sharedSettings = Seq(
   libraryDependencies ++= Seq(
@@ -28,7 +28,7 @@ lazy val root = (project in file("."))
 lazy val shared = (crossProject(JSPlatform, JVMPlatform) in file("modules/shared"))
   .settings(
     name := "medulla-shared",
-    libraryDependencies := Seq(
+    libraryDependencies ++= Seq(
       "io.github.kitlangton" %%% "neotype" % Neotype,
       //"io.github.kitlangton" %% "neotype-zio-json"  % Neotype,
     )
