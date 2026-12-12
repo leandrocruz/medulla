@@ -54,8 +54,8 @@ object DataTable {
         val state = ensureRow(key)
         tr(
           cls("medulla"),
-          cls.toggle("highlight") <-- state.highlighted,
-          cls.toggle("disabled")  <-- state.disabled,
+          cls("highlight") <-- state.highlighted,
+          cls("disabled")  <-- state.disabled,
           columns.map(renderColumn(state))
         )
       }

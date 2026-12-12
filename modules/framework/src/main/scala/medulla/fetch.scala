@@ -56,9 +56,9 @@ class NoLog extends Log {
 }
 
 class ConsoleLog extends Log {
-  override def debug(msg: Any, other: Any*) = dom.console.debug(msg, other: _*)
-  override def info (msg: Any, other: Any*) = dom.console.info (msg, other: _*)
-  override def error(msg: Any, other: Any*) = dom.console.error(msg, other: _*)
+  override def debug(msg: Any, other: Any*) = dom.console.debug(msg, other*)
+  override def info (msg: Any, other: Any*) = dom.console.info (msg, other*)
+  override def error(msg: Any, other: Any*) = dom.console.error(msg, other*)
 }
 
 trait RequestEncoder[T] {
@@ -155,7 +155,7 @@ case class BasicFetcher(config: MedullaConfig, handler: Handler) extends Fetcher
       val options = HandlerOptions.of(setters)
       handler.start(it, options, url)
       FetchStream
-        .raw(_ => it.method, url, it.options: _*)
+        .raw(_ => it.method, url, it.options*)
         .flatMapSwitch { handler.handle(it, options, _) }
         .map           { handler.stop(it, options, _) }
         .recover {

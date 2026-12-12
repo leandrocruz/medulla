@@ -128,10 +128,10 @@ given SafeConverter[Boolean] = new SafeConverter[Boolean] {
   override def asText  (value: Boolean): Try[String]  = if(value) Success("sim") else Success("não")
 }
 
-given RenderableNode[CustomInput[_]] = new RenderableNode[CustomInput[_]] {
-  override def asNode        (value: CustomInput[_])                         : Base                        = value.node
-  override def asNodeOption  (value: Option[CustomInput[_]])                 : Option[Base]                = value.map(_.node)
-  override def asNodeSeq     (values: com.raquo.laminar.Seq[CustomInput[_]]) : com.raquo.laminar.Seq[Base] = values.map(_.node)
+given RenderableNode[CustomInput[?]] = new RenderableNode[CustomInput[?]] {
+  override def asNode        (value: CustomInput[?])                         : Base                        = value.node
+  override def asNodeOption  (value: Option[CustomInput[?]])                 : Option[Base]                = value.map(_.node)
+  override def asNodeSeq     (values: com.raquo.laminar.Seq[CustomInput[?]]) : com.raquo.laminar.Seq[Base] = values.map(_.node)
 }
 
 object Select {
@@ -164,10 +164,10 @@ object Input {
     inner.in,
     {
       val isFocused = Var(false)
-      val floating  = Signals.and(inner.in.read, isFocused) { _.nonEmpty || _ }
+      val floating  = Signals.and(inner.in.read, isFocused.signal) { _.nonEmpty || _ }
       div(
         cls("medulla floating input"),
-        cls.toggle("active") <-- floating,
+        cls("active") <-- floating,
         label(labelText),
         inner.node.amend(
           onFocus .mapTo(true)  --> isFocused,

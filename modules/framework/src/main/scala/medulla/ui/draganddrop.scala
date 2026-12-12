@@ -10,8 +10,8 @@ object Point {
 }
 
 case class Point(x: Double, y: Double) {
-  def top  = y + "px"
-  def left = x + "px"
+  def top  = s"${y}px"
+  def left = s"${x}px"
   def +(other: Point) = Point(x + other.x, y + other.y)
   def -(other: Point) = Point(x - other.x, y - other.y)
   override def toString = s"($x, $y)"

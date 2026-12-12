@@ -14,7 +14,7 @@ case class DefaultMedullaApp[UID](config: MedullaConfig, login: LoginHelper[UID]
 
   override def rootElement: HtmlElement = {
 
-    def cast(user: UserToken[_]) = user.asInstanceOf[UserToken[UID]]
+    def cast(user: UserToken[?]) = user.asInstanceOf[UserToken[UID]]
 
     def renderBody(maybe: Option[UserToken[UID]]): HtmlElement = {
       maybe match

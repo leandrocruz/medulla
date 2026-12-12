@@ -115,7 +115,7 @@ object Mediator {
       override def trigger       = bus.writer
       override def responses     = results.events
       override def wire          = tmp --> results
-      override def disabled      = Signals.and(busy, request) { _ || _.isFailure }
+      override def disabled      = Signals.and(busy.signal, request) { _ || _.isFailure }
       override def working       = busy.signal
       override def successes     = responses.map(_.toOption)
       override def onlySuccesses = successes.filter(_.isDefined).map(_.get)

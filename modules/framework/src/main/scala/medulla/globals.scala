@@ -6,7 +6,7 @@ object Globals {
 
   import com.raquo.laminar.api.L.*
 
-  val userUpdates = new EventBus[Option[UserToken[_]]]
+  val userUpdates = new EventBus[Option[UserToken[?]]]
   val user        = userUpdates.events.distinct.toSignal(None)
 
   val appDataUpdates = new EventBus[Option[GlobalAppData]]

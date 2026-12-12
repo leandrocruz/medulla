@@ -157,7 +157,7 @@ object router {
     def decodePage(data: String)  : BasePage
   }
 
-  class MedullaRouter[BasePage: ClassTag](dftl: String => BasePage)(routes: Route[_ <: BasePage, _]*)(using codec: PageCodec[BasePage]) {
+  class MedullaRouter[BasePage: ClassTag](dftl: String => BasePage)(routes: Route[? <: BasePage, ?]*)(using codec: PageCodec[BasePage]) {
 
     protected def title        (page: BasePage) : String   = "Medulla"
     protected def encodePage   (page: BasePage) : String   = codec.encodePage(page)
